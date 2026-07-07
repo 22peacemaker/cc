@@ -8,4 +8,12 @@ function M.readFile(path)
     return s
 end
 
+function M.saveFile(path, content)
+    local h = fs.open(path, "w")
+    if not h then return false, "Could not open file: " .. path end
+    h.write(content)
+    h.close()
+    return true
+end
+
 return M

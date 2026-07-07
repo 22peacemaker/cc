@@ -10,4 +10,14 @@ function M.readFile(path)
     return content
 end
 
+function M.saveFile(path, content)
+    local file = io.open(path, "w")
+    if not file then
+        return false, "Could not open file: " .. path
+    end
+    file:write(content)
+    file:close()
+    return true
+end
+
 return M
